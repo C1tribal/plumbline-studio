@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobb Electric — homepage concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Concept: plain-spoken local plumber. Deep pipe-blue with a warm brass accent, phone number always one tap away. */
+:root{--navy:#1A1F2E;--blue:#1565C0;--sky:#E8F1FB;--brass:#FFD54F;--onaccent:#1d1300;--ink:#13202E;--muted:#55657A;--paper:#FFFFFF;--line:#DCE4EE;
+--display:"Archivo",Arial,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:var(--paper)}
+.w{max-width:1140px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+.demo{background:#111;color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.top{background:var(--navy);color:#fff}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.01em;line-height:1}
+.logo small{display:block;font-size:12px;color:#A9C2DD;font-weight:500;letter-spacing:.04em}
+.menu{display:flex;gap:26px;font-weight:500;color:#CFE0F2}
+.menu a{text-decoration:none}
+.call{background:var(--brass);color:var(--onaccent);font-weight:700;padding:11px 18px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,color-mix(in srgb,var(--navy) 78%,var(--blue)) 100%);color:#fff;padding-block:64px 72px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,68px);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:19px;color:#D3E3F4;margin-top:18px;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:15px 22px;border-radius:6px;font-weight:700;text-decoration:none}
+.btn.y{background:var(--brass);color:var(--onaccent)}
+.btn.o{border:2px solid #7FA6D0;color:#fff}
+.where{margin-top:22px;font-size:15px;color:#A9C2DD}
+.pipe{position:absolute;right:-40px;bottom:-30px;opacity:.12}
+.form{background:#fff;color:var(--ink);border-radius:10px;padding:26px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.form h2{font-size:24px}
+.form p{color:var(--muted);font-size:15px;margin:6px 0 16px}
+.form label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.form input,.form select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#FAFCFE}
+.form button{margin-top:16px;width:100%;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:14px;font:700 16px var(--body)}
+.trust{border-bottom:1px solid var(--line)}
+.trust .w{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust div{padding:22px 18px;border-left:1px solid var(--line);font-size:15px;color:var(--muted)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-family:var(--display);font-size:19px;color:var(--ink)}
+section{padding-block:72px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.head p{color:var(--muted);max-width:44ch}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc article{border:1px solid var(--line);border-radius:10px;padding:22px}
+.svc svg{width:34px;height:34px;color:var(--blue)}
+.svc h3{font-size:20px;margin:12px 0 8px}
+.svc p{color:var(--muted);font-size:15px;margin:0}
+.band{background:var(--sky)}
+.band .w{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.band h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+.band ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.band li{padding-left:30px;position:relative}
+.band li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:10px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.map{background:#fff;border-radius:10px;border:1px solid var(--line);padding:24px}
+.map h3{font-size:20px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.areas span{background:var(--sky);color:var(--navy);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.cta{background:var(--navy);color:#fff;text-align:left}
+.cta .w{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(28px,3.6vw,44px);font-weight:900}
+.cta p{color:#A9C2DD;margin-top:8px}
+.big{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:900;color:var(--brass);text-decoration:none}
+footer{background:#071D33;color:#8FA8C4;font-size:14px;padding-block:28px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero .w,.band .w{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .trust .w{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0}
+  .menu{display:none}
+}
+@media (max-width:520px){.svc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Homepage concept prepared for Cobb Electric by Plumbline Studio. Not the live website.</div>
+<header class="top"><div class="w">
+  <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="8" fill="var(--brass)"/><path d="M19 7c2 5 8 7 8 14a8 8 0 0 1-16 0c0-4 3-6 3-10 3 2 4 4 4 7" fill="none" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/></svg>
+    <span><b>COBB ELECTRIC</b><small>ELECTRICAL · LONGVIEW</small></span></a>
+  <nav class="menu"><a href="#svc">Services</a><a href="#why">Why us</a><a href="#area">Service area</a><a href="#contact">Contact</a></nav>
+  <a class="call" href="tel:+19037574953">Call (903) 757-4953</a>
+</div></header>
+<div class="hero">
+  <svg class="pipe" width="520" height="360" viewBox="0 0 520 360" aria-hidden="true"><path d="M20 360V180a90 90 0 0 1 90-90h300a90 90 0 0 0 90-90" fill="none" stroke="#fff" stroke-width="48"/></svg>
+  <div class="w">
+    <div>
+      <h1>Longview&#x27;s electrical team, one call away.</h1>
+      <p>Call Cobb Electric or send a request below. Tell us what&#x27;s going on and we&#x27;ll get back to you.</p>
+      <div class="btns"><a class="btn y" href="tel:+19037574953">Call (903) 757-4953</a><a class="btn o" href="#contact">Request service</a></div>
+      <p class="where">Longview, TX</p>
+    </div>
+    <form class="form" id="contact" onsubmit="event.preventDefault()">
+      <h2>Request service</h2>
+      <p>Tell us about the job and we&#x27;ll call you back.</p>
+      <label for="n">Name</label><input id="n" placeholder="Your name">
+      <label for="ph">Phone</label><input id="ph" placeholder="Your phone number">
+      <label for="j">What do you need?</label><select id="j"><option>Electrical repair</option><option>Panel upgrade</option><option>Lighting or wiring</option><option>Inspection</option></select>
+      <button type="submit">Send my request</button>
+    </form>
+  </div>
+</div>
+<div class="trust"><div class="w"><div><b>Local to Longview</b>Serving Longview, TX</div><div><b>One tap to call</b>(903) 757-4953</div><div><b>Request online</b>Send the details any time</div><div><b>Clear next steps</b>We call back to confirm</div></div></div>
+<section id="svc"><div class="w">
+  <div class="head"><h2>What we do</h2><p>Electrical services for Longview homes and businesses.</p></div>
+  <div class="svc"><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg><h3>Repairs</h3><p>Dead outlets, tripping breakers and flickering lights.</p></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 8h4M12 13v4"/></svg><h3>Panels</h3><p>Panel upgrades and replacements done to code.</p></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg><h3>Lighting &amp; wiring</h3><p>New lighting, fans and wiring for remodels.</p></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><h3>Safety checks</h3><p>Inspections for older homes and new buyers.</p></article></div>
+</div></section>
+<section class="band" id="why"><div class="w">
+  <div><h2>Why Longview calls us</h2><ul><li>Local company, not a call center</li><li>Easy to reach by phone or online</li><li>Straight answers before work starts</li></ul></div>
+  <div class="map" id="area"><h3>Areas we serve</h3><p style="color:var(--muted);margin:6px 0 0">Based in Longview, TX.</p><div class="areas"><span>Longview</span></div></div>
+</div></section>
+<section class="cta"><div class="w"><div><h2>Need help today?</h2><p>Call and talk to our team.</p></div><a class="big" href="tel:+19037574953">(903) 757-4953</a></div></section>
+<footer><div class="w"><span>© 2026 Cobb Electric · Longview, TX</span><span>Concept by Plumbline Studio</span></div></footer>
+</body>
+</html>
