@@ -71,7 +71,7 @@ window.plsAuto = async (email, msg, phone) => {
     const c = [...document.querySelectorAll('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"]')].find(i => i.getBoundingClientRect().width > 0);
     c && c.scrollIntoView({block:'center'});
     const tok = () => [...document.querySelectorAll('[name="g-recaptcha-response"],[name="h-captcha-response"],[name="cf-turnstile-response"]')].some(t => t.value);
-    for (let k = 0; k < 120 && !tok(); k++) await new Promise(z => setTimeout(z, 1000));
+    for (let k = 0; k < 35 && !tok(); k++) await new Promise(z => setTimeout(z, 1000));
     if (!tok()) return {s:'captcha', r};
   }
   if (document.querySelector('input[name*="captcha" i]:not([type=hidden])')) return {s:'captcha', r};
