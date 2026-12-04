@@ -52,3 +52,22 @@ window.plsSubmit = () => { const f = document.querySelector('[data-pls]');
             || f.querySelector('button[type=submit], input[type=submit], button'));
   if (!b) return false; b.click(); return true; };
 window.plsCaptcha = () => !!document.querySelector('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"], input[name*="captcha" i]:not([type=hidden])');
+// One-shot: fill, then submit only when nothing needs a human (visible captcha, required phone, missing fields, no-solicit note).
+window.plsAuto = (email, msg) => {
+  const me = {first:'Abdesamed', last:'Plumbline Studio', full:'Abdesamed (Plumbline Studio)', email, company:'Plumbline Studio',
+    street:'13520 US Highway 60', city:'Yeso', state:'NM', zip:'88136', subject:'Your website on a phone'};
+  if (/no solicit|do not solicit|solicitations? (are )?not/i.test(document.body.innerText)) return {s:'nosolicit'};
+  const r = plsFill([me, msg]);
+  if (r.err) return {s: r.err};
+  const f = document.querySelector('[data-pls]'); f && f.scrollIntoView({block:'center'});
+  if (r.needPhone) return {s:'needs_phone'};
+  const vcap = [...document.querySelectorAll('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"]')]
+    .some(i => !/size=invisible/.test(i.src) && i.getBoundingClientRect().width > 0);
+  if (vcap || document.querySelector('input[name*="captcha" i]:not([type=hidden])')) return {s:'captcha', r};
+  if (r.missing.length) return {s:'missing', r};
+  return {s: plsSubmit() ? 'submitted' : 'nosubmit', r};
+};
+window.plsResult = () => { const f = document.querySelector('[data-pls]'); const t = document.body.innerText;
+  const m = t.match(/[^.\n]*(thank|success|been sent|received|we.ll be in touch|get back to you)[^.\n]*/i);
+  const e = t.match(/[^.\n]*(error|invalid|failed|required|problem)[^.\n]*/i);
+  return {url: location.href, gone: !f || f.getBoundingClientRect().height === 0, ok: m && m[0].trim().slice(0, 90), err: e && e[0].trim().slice(0, 90), forbidden: /^\s*(403|forbidden)/i.test(t)}; };
