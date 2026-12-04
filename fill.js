@@ -65,9 +65,13 @@ window.plsAuto = (email, msg) => {
     .some(i => !/size=invisible/.test(i.src) && i.getBoundingClientRect().width > 0);
   if (vcap || document.querySelector('input[name*="captcha" i]:not([type=hidden])')) return {s:'captcha', r};
   if (r.missing.length) return {s:'missing', r};
+  window.__plsSec = f.closest('section') || f.parentElement.parentElement || f.parentElement; window.__plsBefore = window.__plsSec.innerText;
   return {s: plsSubmit() ? 'submitted' : 'nosubmit', r};
 };
-window.plsResult = () => { const f = document.querySelector('[data-pls]'); const t = document.body.innerText;
-  const m = t.match(/[^.\n]*(thank|success|been sent|received|we.ll be in touch|get back to you)[^.\n]*/i);
-  const e = t.match(/[^.\n]*(error|invalid|failed|required|problem)[^.\n]*/i);
-  return {url: location.href, gone: !f || f.getBoundingClientRect().height === 0, ok: m && m[0].trim().slice(0, 90), err: e && e[0].trim().slice(0, 90), forbidden: /^\s*(403|forbidden)/i.test(t)}; };
+window.plsResult = () => { const f = document.querySelector('[data-pls]'); const sec = window.__plsSec || document.body;
+  const before = new Set((window.__plsBefore || '').split('\n').map(l => l.trim()));
+  const added = (sec.isConnected ? sec.innerText : document.body.innerText).split('\n').map(l => l.trim()).filter(l => l && !before.has(l)).join(' | ').slice(0, 200);
+  const t = document.body.innerText;
+  return {url: location.href, hidden: !f || !f.isConnected || f.offsetHeight === 0, added,
+          ok: /thank|success|been sent|received|in touch|get back to you/i.test(added), err: /error|invalid|failed|required|problem/i.test(added),
+          forbidden: /^\s*(403|forbidden)/i.test(t)}; };
