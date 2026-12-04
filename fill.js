@@ -53,7 +53,7 @@ window.plsSubmit = () => { const f = document.querySelector('[data-pls]');
   if (!b) return false; b.click(); return true; };
 window.plsCaptcha = () => !!document.querySelector('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"], input[name*="captcha" i]:not([type=hidden])');
 // One-shot: fill, then submit only when nothing needs a human (visible captcha, required phone, missing fields, no-solicit note).
-window.plsAuto = (email, msg) => {
+window.plsAuto = async (email, msg) => {
   const me = {first:'Abdesamed', last:'Plumbline Studio', full:'Abdesamed (Plumbline Studio)', email, company:'Plumbline Studio',
     street:'13520 US Highway 60', city:'Yeso', state:'NM', zip:'88136', subject:'Your website on a phone'};
   if (/no solicit|do not solicit|solicitations? (are )?not/i.test(document.body.innerText)) return {s:'nosolicit'};
@@ -67,7 +67,14 @@ window.plsAuto = (email, msg) => {
   if (r.needPhone) return {s:'needs_phone'};
   const vcap = [...document.querySelectorAll('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"]')]
     .some(i => !/size=invisible/.test(i.src) && i.getBoundingClientRect().width > 0);
-  if (vcap || document.querySelector('input[name*="captcha" i]:not([type=hidden])')) return {s:'captcha', r};
+  if (vcap) {  // the owner solves it in the pane; wait for the token, up to 2 minutes
+    const c = [...document.querySelectorAll('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"]')].find(i => i.getBoundingClientRect().width > 0);
+    c && c.scrollIntoView({block:'center'});
+    const tok = () => [...document.querySelectorAll('[name="g-recaptcha-response"],[name="h-captcha-response"],[name="cf-turnstile-response"]')].some(t => t.value);
+    for (let k = 0; k < 120 && !tok(); k++) await new Promise(z => setTimeout(z, 1000));
+    if (!tok()) return {s:'captcha', r};
+  }
+  if (document.querySelector('input[name*="captcha" i]:not([type=hidden])')) return {s:'captcha', r};
   if (r.missing.length) return {s:'missing', r};
   window.__plsSec = f.closest('section') || f.parentElement.parentElement || f.parentElement; window.__plsBefore = window.__plsSec.innerText;
   return {s: plsSubmit() ? 'submitted' : 'nosubmit', r};
