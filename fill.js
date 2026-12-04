@@ -57,6 +57,10 @@ window.plsAuto = (email, msg) => {
   const me = {first:'Abdesamed', last:'Plumbline Studio', full:'Abdesamed (Plumbline Studio)', email, company:'Plumbline Studio',
     street:'13520 US Highway 60', city:'Yeso', state:'NM', zip:'88136', subject:'Your website on a phone'};
   if (/no solicit|do not solicit|solicitations? (are )?not/i.test(document.body.innerText)) return {s:'nosolicit'};
+  const ta = [...document.querySelectorAll('textarea')].find(t => t.offsetHeight > 0);
+  if (ta && ta.maxLength > 0 && msg.length > ta.maxLength)
+    msg = msg.replace(', sorry for using your form', '').replace(' That first screen is where most people decide to call you or the next company.', '')
+             .replace(' with your number in a big call button at the top', '').replace(' and live within a week', '');
   const r = plsFill([me, msg]);
   if (r.err) return {s: r.err};
   const f = document.querySelector('[data-pls]'); f && f.scrollIntoView({block:'center'});
