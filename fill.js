@@ -29,7 +29,7 @@ window.plsFill = ([me, msg]) => {
       if (![...g].some(r => r.checked)) { const pick = [...g].find(r => /other|email/i.test(label(r))) || g[0]; pick.click(); filled.push('radio'); } continue; }
     let v = null;
     if (t === 'email' || /e-?mail/.test(l)) v = me.email;
-    else if (t === 'tel' || /phone|mobile|cell/.test(l)) { if (req) needPhone = true; continue; }
+    else if (t === 'tel' || /phone|mobile|cell/.test(l)) { if (me.phone) v = me.phone; else { if (req) needPhone = true; continue; } }
     else if (/first/.test(l)) v = me.first;
     else if (/last|surname/.test(l)) v = me.last;
     else if (/company|business|organi/.test(l)) v = me.company;
@@ -53,9 +53,9 @@ window.plsSubmit = () => { const f = document.querySelector('[data-pls]');
   if (!b) return false; b.click(); return true; };
 window.plsCaptcha = () => !!document.querySelector('iframe[src*="recaptcha/api2/anchor"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], iframe[src*="challenges.cloudflare"], input[name*="captcha" i]:not([type=hidden])');
 // One-shot: fill, then submit only when nothing needs a human (visible captcha, required phone, missing fields, no-solicit note).
-window.plsAuto = async (email, msg) => {
+window.plsAuto = async (email, msg, phone) => {
   const me = {first:'Abdesamed', last:'Plumbline Studio', full:'Abdesamed (Plumbline Studio)', email, company:'Plumbline Studio',
-    street:'13520 US Highway 60', city:'Yeso', state:'NM', zip:'88136', subject:'Your website on a phone'};
+    street:'13520 US Highway 60', city:'Yeso', state:'NM', zip:'88136', subject:'Your website on a phone', phone};
   if (/no solicit|do not solicit|solicitations? (are )?not/i.test(document.body.innerText)) return {s:'nosolicit'};
   const ta = [...document.querySelectorAll('textarea')].find(t => t.offsetHeight > 0);
   if (ta && ta.maxLength > 0 && msg.length > ta.maxLength)
